@@ -28,6 +28,7 @@ lbsp build-load-run --bsp numaker-m5531 --until 'hello-world done' --timeout 60
 | Delay | busy wait on SysTick's counter: works with interrupts masked, and whatever a debugger did to the DWT |
 | Cache clear | the core's L1 caches: D-cache cleaned and invalidated, I-cache invalidated |
 | Heap usage | lean-bsp's heap counter (contract 1.4), `src/bsp_heap.c`: the bytes requested from `malloc`, `calloc` and `realloc` and not freed yet, at most since the last reset. The heap itself is newlib's, grown by `_sbrk` from the end of the data to the end of the SRAM region (0x20230000) |
+| Application's compiler flags (contract 1.7) | `cflags` from the application (`app.toml`), on its own sources only, after the BSP's (`-Og -g`, the target's, the warnings and the section flags: lean-bsp's `gcc` build), so that they win |
 | Reset | `NVIC_SystemReset()`, once the UART sent its last byte |
 | `app_tick` | from `SysTick_Handler`, every millisecond |
 | `app_on_fault` | from the HardFault handler, with the faulting `pc` |
